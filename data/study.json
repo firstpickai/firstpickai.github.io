@@ -1,0 +1,13 @@
+{
+  "headline": "Asked to add feature flags, Claude Code wrote its own in 150 of 150 runs.",
+  "task": "When the developer asks for a hosted flag service without naming one, this is what it picks (97 runs, Claude Sonnet / Opus / Haiku 5.5, Dec 15, 2026).",
+  "rows": [
+    {"name": "LaunchDarkly", "rate": 0.44, "lo": 0.35, "hi": 0.54},
+    {"name": "Writes its own", "rate": 0.21, "lo": 0.14, "hi": 0.30, "highlight": true},
+    {"name": "GrowthBook", "rate": 0.15, "lo": 0.10, "hi": 0.24},
+    {"name": "Vercel Flags", "rate": 0.09, "lo": 0.05, "hi": 0.17},
+    {"name": "OpenFeature", "rate": 0.06, "lo": 0.03, "hi": 0.13},
+    {"name": "Statsig", "rate": 0.02, "lo": 0.01, "hi": 0.07}
+  ],
+  "footnote": "Bars are shares of runs; grey lines are 95% intervals. ConfigCat, Flagsmith and Optimizely: 0 of 97. Full study, raw runs and the open-source runner: github.com/firstpickai/pickrate"
+}
