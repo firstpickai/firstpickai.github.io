@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FirstPick — be the tool coding agents pick first</title>
-<meta name="description" content="FirstPick measures how often AI coding agents choose your developer tool, shows why they don't, and ships the docs fixes that change it — with proof.">
+<meta name="description" content="FirstPick measures how often AI coding agents choose your developer tool, shows why they don't, and tests the fixes that change it — with proof.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -63,7 +63,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;ove
 <header class="band"><div class="wrap hero">
   <div>
     <h1>Be the tool coding agents pick first.</h1>
-    <p class="lede">When a developer asks Claude Code to "add feature flags" or "send a password-reset email", the agent picks a library in seconds — often a competitor, or code it writes itself. FirstPick measures how often agents choose you, shows you why they don't, and ships the docs fixes that change it. With proof.</p>
+    <p class="lede">When a developer asks Claude Code to "add feature flags" or "send a password-reset email", the agent picks a library in seconds — often a competitor, or code it writes itself. FirstPick measures how often agents choose you, shows you why they don't, and tests which fixes actually change it. With proof.</p>
     <p><a class="btn" href="#report">Get your free pick-rate report</a> &nbsp; <a class="btn alt" href="#method">See the method</a></p>
   </div>
   <figure class="figure" id="study" aria-label="Study results">
@@ -80,17 +80,17 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;ove
   <div class="steps">
     <div class="step"><span>1</span><h3>Measure</h3><p>We run real developer tasks through coding agents in clean test projects — many times per task and per model — and record what they install.</p></div>
     <div class="step"><span>2</span><h3>Explain</h3><p>We quote the agent's own reasoning for each pick, so you see the exact doc, name clash or missing quickstart that cost you.</p></div>
-    <div class="step"><span>3</span><h3>Fix</h3><p>We ship agent-ready docs as pull requests: <code>AGENTS.md</code>, <code>llms.txt</code>, quickstarts and examples agents can follow.</p></div>
+    <div class="step"><span>3</span><h3>Fix</h3><p>Docs alone often aren't enough: in our own test, agents read agent-ready docs every time and still didn't install. So we test what removes the agent's stated objections — a no-key local mode, a one-line install, quickstarts — and ship what works as pull requests.</p></div>
     <div class="step"><span>4</span><h3>Prove</h3><p>We re-run the same tasks with and without the fix, and alert you when a new model release moves your numbers.</p></div>
   </div>
 </div></section>
 
 <section class="band" id="report"><div class="wrap">
   <h2>Start with a free report</h2>
-  <p class="lede">Tell us your product and two competitors. Within a few days you get your pick rate on 10–20 realistic tasks, with 95% intervals, the agent's verbatim reasons, and a docs fix you can merge for free.</p>
+  <p class="lede">Tell us your product and two competitors. Within a few days you get your pick rate on 10–20 realistic tasks, with 95% intervals, the agent's verbatim reasons, and the objections a fix has to remove.</p>
   <div class="tiers">
-    <div class="tier"><h3>Pick-rate report</h3><div class="price">Free</div><ul><li>10–20 tasks in your category</li><li>You vs. competitors vs. DIY</li><li>Agent reasoning, quoted</li><li>One docs fix you can merge</li></ul></div>
-    <div class="tier"><h3>30-day fix sprint</h3><div class="price">$7,500</div><ul><li>Baseline on 100–200 tasks across models</li><li>Agent-ready docs shipped as PRs</li><li>Before/after re-measurement with intervals</li><li>Half up front, half at delivery</li></ul></div>
+    <div class="tier"><h3>Pick-rate report</h3><div class="price">Free</div><ul><li>10–20 tasks in your category</li><li>You vs. competitors vs. DIY</li><li>Agent reasoning, quoted</li><li>The objections to fix, ranked</li></ul></div>
+    <div class="tier"><h3>30-day fix sprint</h3><div class="price">$7,500</div><ul><li>Baseline on 100–200 tasks across models</li><li>Fixes tested in a sandbox before you ship them</li><li>Before/after re-measurement with intervals</li><li>Half up front, half at delivery</li></ul></div>
     <div class="tier"><h3>Monthly tracking</h3><div class="price">from $2,000/mo</div><ul><li>Weekly re-runs, model-release alerts</li><li>One controlled docs experiment a month</li><li>Open-source runner in your CI</li></ul></div>
   </div>
   <p class="note" style="margin-top:16px">To request a report, <a href="https://github.com/firstpickai/pickrate/issues/new">open an issue</a> with your product, docs link and two competitors. The runner and our first study (510 Claude Code runs) are open source: <a href="https://github.com/firstpickai/pickrate">github.com/firstpickai/pickrate</a>.</p>
