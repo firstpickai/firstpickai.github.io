@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FirstPick — be the tool coding agents pick first</title>
+<meta name="description" content="FirstPick measures how often AI coding agents choose your developer tool, shows why they don't, and ships the docs fixes that change it — with proof.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--muted:light-dark(#4a5560,#a8b3bd);--line:light-dark(#e3e7eb,#26303a);--slab:#ffd84a;--slab-ink:#101418;--bar:light-dark(#101418,#eef1f4);--you:#e0a400;--card:light-dark(#f6f7f9,#161c22)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(36px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px;padding-left:max(5vw,16px);padding-right:max(5vw,16px);border-bottom:1px solid var(--line)}
+nav b{font-weight:800;font-size:19px;letter-spacing:-.01em}
+nav a{text-decoration:none;font-weight:600}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);padding:13px 20px;border-radius:10px;text-decoration:none;font-weight:700;min-height:44px}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+h1{font-size:clamp(34px,5.2vw,54px);line-height:1.05;letter-spacing:-.02em;margin:0 0 18px;font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 14px;font-weight:800;letter-spacing:-.01em}
+h3{font-size:19px;margin:0 0 6px}
+p{margin:0 0 14px}
+.lede{font-size:19px;color:var(--muted);max-width:60ch}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.figure{background:var(--card);border-radius:16px;padding:clamp(18px,3vw,28px)}
+.key{display:inline-block;background:var(--slab);color:var(--slab-ink);padding:4px 10px;border-radius:6px;font-weight:800}
+.q{font-weight:700;margin-bottom:4px}
+.rows{display:grid;gap:9px;margin:16px 0 8px}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14.5px}
+.track{position:relative;height:16px;background:var(--line);border-radius:4px}
+.fill{position:absolute;inset:0 auto 0 0;background:var(--bar);border-radius:4px}
+.ci{position:absolute;top:50%;height:2px;background:var(--muted);transform:translateY(-50%)}
+.row.you .fill{background:var(--you)}
+.row .pct{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.note{font-size:13px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:22px}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{border-top:3px solid var(--ink);padding-top:12px}
+.step span{font-weight:800;color:var(--muted)}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+@media(max-width:860px){.tiers{grid-template-columns:minmax(0,1fr)}}
+.tier{background:var(--card);border-radius:14px;padding:22px}
+.price{font-size:30px;font-weight:800;margin:4px 0 8px}
+.tier ul{margin:0;padding-left:18px}
+.dark{background:#101418;color:#eef1f4}
+.dark .lede,.dark .note{color:#a8b3bd}
+.dark .btn{background:#ffd84a;color:#101418}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--line)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<nav><b>FirstPick</b><span><a href="#how">How it works</a> &nbsp; <a class="btn" href="#report">Free report</a></span></nav>
+
+<header class="band"><div class="wrap hero">
+  <div>
+    <h1>Be the tool coding agents pick first.</h1>
+    <p class="lede">When a developer asks Claude Code to "add feature flags" or "send a password-reset email", the agent picks a library in seconds — often a competitor, or code it writes itself. FirstPick measures how often agents choose you, shows you why they don't, and ships the docs fixes that change it. With proof.</p>
+    <p><a class="btn" href="#report">Get your free pick-rate report</a> &nbsp; <a class="btn alt" href="#method">See the method</a></p>
+  </div>
+  <figure class="figure" id="study" aria-label="Study results">
+    <div class="q" id="study-q">Our first open study is running now.</div>
+    <div class="note" id="study-sub">Feature flags in a Next.js app and transactional email in Node — results publish here today.</div>
+    <div class="rows" id="study-rows"></div>
+    <div class="note" id="study-foot"></div>
+  </figure>
+</div></header>
+
+<section class="band" id="how" style="background:var(--card)"><div class="wrap">
+  <h2>Measure. Explain. Fix. Prove.</h2>
+  <p class="lede">Agent answers are random, so one screenshot proves nothing. We treat your pick rate like an ads metric: sampled many times, reported with error bars, and moved by controlled experiments.</p>
+  <div class="steps">
+    <div class="step"><span>1</span><h3>Measure</h3><p>We run real developer tasks through coding agents in clean test projects — many times per task and per model — and record what they install.</p></div>
+    <div class="step"><span>2</span><h3>Explain</h3><p>We quote the agent's own reasoning for each pick, so you see the exact doc, name clash or missing quickstart that cost you.</p></div>
+    <div class="step"><span>3</span><h3>Fix</h3><p>We ship agent-ready docs as pull requests: <code>AGENTS.md</code>, <code>llms.txt</code>, quickstarts and examples agents can follow.</p></div>
+    <div class="step"><span>4</span><h3>Prove</h3><p>We re-run the same tasks with and without the fix, and alert you when a new model release moves your numbers.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="report"><div class="wrap">
+  <h2>Start with a free report</h2>
+  <p class="lede">Tell us your product and two competitors. Within a few days you get your pick rate on 10–20 realistic tasks, with 95% intervals, the agent's verbatim reasons, and a docs fix you can merge for free.</p>
+  <div class="tiers">
+    <div class="tier"><h3>Pick-rate report</h3><div class="price">Free</div><ul><li>10–20 tasks in your category</li><li>You vs. competitors vs. DIY</li><li>Agent reasoning, quoted</li><li>One docs fix you can merge</li></ul></div>
+    <div class="tier"><h3>30-day fix sprint</h3><div class="price">$7,500</div><ul><li>Baseline on 100–200 tasks across models</li><li>Agent-ready docs shipped as PRs</li><li>Before/after re-measurement with intervals</li><li>Half up front, half at delivery</li></ul></div>
+    <div class="tier"><h3>Monthly tracking</h3><div class="price">from $2,000/mo</div><ul><li>Weekly re-runs, model-release alerts</li><li>One controlled docs experiment a month</li><li>Open-source runner in your CI</li></ul></div>
+  </div>
+  <p class="note" style="margin-top:16px">To request a report, open an issue on our GitHub with your product, docs link and two competitors: <a href="https://github.com/firstpickai">github.com/firstpickai</a>.</p>
+</div></section>
+
+<section class="band dark" id="method"><div class="wrap cols">
+  <div>
+    <h2>Honest numbers, open method</h2>
+    <p class="lede">Every number we publish comes with its sample size and a 95% confidence interval. The runner is open source, so you can rerun any study yourself.</p>
+  </div>
+  <div>
+    <p><b>What we measure.</b> The share of runs in which an agent installs or imports your tool, a competitor, or writes its own code — per task, per model.</p>
+    <p><b>How.</b> Fresh test project per run, the developer's request only, no hints about tools. Choices are detected from the dependencies and imports the agent writes, and every run is saved for audit.</p>
+    <p><b>Limits we state.</b> Prompts are written by us, runs are offline unless noted, and small samples get wide intervals — which we show rather than hide.</p>
+  </div>
+</div></section>
+
+<footer class="band" style="padding-block:28px"><div class="wrap note">FirstPick · Measurement and fixes for developer tools in the age of coding agents · <a href="https://github.com/firstpickai">GitHub</a></div></footer>
+
+<script>
+{
+  const el = (id) => document.getElementById(id);
+  const pct = (x) => Math.round(x * 100) + '%';
+  function render(s) {
+    el('study-q').textContent = s.headline;
+    el('study-sub').textContent = s.task;
+    el('study-rows').innerHTML = s.rows.map((r) => {
+      const lo = Math.max(0, r.lo), hi = Math.min(1, r.hi);
+      return '<div class="row' + (r.highlight ? ' you' : '') + '"><span></span>' +
+        '<div class="track"><div class="fill" style="width:' + (r.rate * 100) + '%"></div>' +
+        '<div class="ci" style="left:' + (lo * 100) + '%;width:' + ((hi - lo) * 100) + '%"></div></div>' +
+        '<span class="pct"></span></div>';
+    }).join('');
+    const rows = el('study-rows').querySelectorAll('.row');
+    s.rows.forEach((r, i) => {
+      rows[i].children[0].textContent = r.name;
+      rows[i].children[2].textContent = pct(r.rate);
+    });
+    el('study-foot').textContent = s.footnote;
+  }
+  fetch('data/study.json').then((r) => r.ok ? r.json() : null).then((s) => { if (s && s.rows) render(s); }).catch(() => {});
+}
+</script>
+</body>
+</html>
